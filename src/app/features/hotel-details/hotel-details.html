@@ -1,0 +1,178 @@
+<div class="details-page">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a routerLink="/">Home</a>
+    <span>/</span>
+    <a routerLink="/hotels">Hotels</a>
+    <span>/</span>
+    <span>{{ hotel.name }}</span>
+  </div>
+
+  <!-- Hotel Heading -->
+  <section class="hotel-heading">
+    <div>
+      <span class="hotel-category">5 STAR HOTEL</span>
+      <h1>{{ hotel.name }}</h1>
+      <p>📍 {{ hotel.location }}</p>
+    </div>
+
+    <div class="rating">
+      <strong>{{ hotel.rating }}</strong>
+      <span>★★★★★</span>
+      <small>{{ hotel.reviews }} reviews</small>
+    </div>
+  </section>
+
+  <!-- Image Gallery -->
+  <section class="gallery">
+    <div class="main-image">
+      <img [src]="selectedImage" [alt]="hotel.name">
+    </div>
+
+    <div class="thumbnail-list">
+      @for (image of hotel.images; track image) {
+        <button
+          type="button"
+          class="thumbnail"
+          [class.active]="selectedImage === image"
+          (click)="selectImage(image)">
+          <img [src]="image" [alt]="hotel.name">
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Hotel Information and Booking -->
+  <section class="details-layout">
+
+    <div class="hotel-information">
+      <section class="info-section">
+        <h2>About this hotel</h2>
+        <p>{{ hotel.description }}</p>
+      </section>
+
+      <section class="info-section">
+        <h2>Popular Amenities</h2>
+
+        <div class="amenities-grid">
+          @for (amenity of hotel.amenities; track amenity) {
+            <div class="amenity">
+              <span>✓</span>
+              {{ amenity }}
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="info-section rooms-section">
+        <h2>Choose Your Room</h2>
+        <p class="section-subtitle">
+          Select a room that matches your requirements.
+        </p>
+
+        @for (room of rooms; track room.id) {
+          <div
+            class="selectable-room"
+            [class.selected]="selectedRoom.id === room.id">
+
+            <app-room-card
+              [room]="room"
+              (selectRoom)="selectRoom($event)"
+            />
+
+            <label class="room-selection">
+              <input
+                type="radio"
+                name="selectedRoom"
+                [value]="room.id"
+                [checked]="selectedRoom.id === room.id"
+                (change)="selectRoom(room)">
+
+              Select {{ room.name }}
+            </label>
+          </div>
+        }
+      </section>
+    </div>
+
+    <!-- Booking Panel -->
+    <aside class="booking-panel">
+      <h2>Reserve Your Stay</h2>
+
+      <div class="form-group">
+        <label for="checkIn">Check-in</label>
+        <input
+          id="checkIn"
+          type="date"
+          [min]="today"
+          [(ngModel)]="checkIn">
+      </div>
+
+      <div class="form-group">
+        <label for="checkOut">Check-out</label>
+        <input
+          id="checkOut"
+          type="date"
+          [min]="checkIn || today"
+          [(ngModel)]="checkOut">
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Guests</label>
+        <select id="guests" [(ngModel)]="guests">
+          @for (guest of [1, 2, 3, 4, 5, 6]; track guest) {
+            <option [ngValue]="guest">{{ guest }} Guests</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="roomsCount">Rooms</label>
+        <select id="roomsCount" [(ngModel)]="roomsCount">
+          @for (count of [1, 2, 3, 4]; track count) {
+            <option [ngValue]="count">{{ count }} Rooms</option>
+          }
+        </select>
+      </div>
+
+      <div class="selected-room-summary">
+        <span>Selected room</span>
+        <strong>{{ selectedRoom.name }}</strong>
+      </div>
+
+      <div class="price-summary">
+        <div>
+          <span>Price per night</span>
+          <strong>₹{{ selectedRoom.price | number }}</strong>
+        </div>
+
+        <div>
+          <span>Total nights</span>
+          <strong>{{ totalNights }}</strong>
+        </div>
+
+        <div>
+          <span>Number of rooms</span>
+          <strong>{{ roomsCount }}</strong>
+        </div>
+      </div>
+
+      <div class="total-price">
+        <span>Total Price</span>
+        <strong>₹{{ selectedBookingPrice | number }}</strong>
+      </div>
+
+      <button
+        type="button"
+        class="book-button"
+        (click)="bookNow()">
+        Book Now
+      </button>
+
+      <p class="booking-note">
+        No payment will be processed. This is a UI demonstration.
+      </p>
+    </aside>
+  </section>
+</div>

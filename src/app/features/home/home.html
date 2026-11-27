@@ -1,0 +1,12 @@
+<app-hero></app-hero>
+
+<app-hotel-search (searchHotels)="onSearchHotels($event)">
+</app-hotel-search>
+
+@if (searchMessage) {
+<p class="search-message">{{ searchMessage }}</p>
+}
+
+<app-featured-hotels></app-featured-hotels>
+
+<app-popular-destinations></app-popular-destinations>

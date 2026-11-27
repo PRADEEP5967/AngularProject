@@ -1,0 +1,65 @@
+<section class="bookings-page">
+  <div class="page-header">
+    <div>
+      <h1>My Bookings</h1>
+      <p>Manage and track your hotel reservations.</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    @for (filter of ['All', 'Upcoming', 'Completed', 'Cancelled']; track filter) {
+      <button
+        type="button"
+        [class.active]="selectedFilter === filter"
+        (click)="setFilter($any(filter))">
+        {{ filter }}
+      </button>
+    }
+  </div>
+
+  <div class="booking-list">
+    @for (booking of filteredBookings; track booking.id) {
+      <article class="booking-card">
+        <img [src]="booking.image" [alt]="booking.hotelName">
+
+        <div class="booking-info">
+          <span class="reference">{{ booking.bookingReference }}</span>
+          <h2>{{ booking.hotelName }}</h2>
+          <p>{{ booking.location }}</p>
+          <p><strong>Room:</strong> {{ booking.roomName }}</p>
+          <p>
+            <strong>Check-in:</strong>
+            {{ booking.checkIn | date:'mediumDate' }}
+          </p>
+          <p>
+            <strong>Check-out:</strong>
+            {{ booking.checkOut | date:'mediumDate' }}
+          </p>
+          <p><strong>Guests:</strong> {{ booking.guests }}</p>
+        </div>
+
+        <div class="booking-actions">
+          <span class="status" [class]="booking.status.toLowerCase()">
+            {{ booking.status }}
+          </span>
+
+          <h3>₹{{ booking.totalPrice | number:'1.0-0' }}</h3>
+
+          @if (booking.status === 'Upcoming') {
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancelBooking(booking.id)">
+              Cancel Booking
+            </button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <h2>No bookings found</h2>
+        <p>There are no bookings in this category.</p>
+      </div>
+    }
+  </div>
+</section>

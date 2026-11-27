@@ -1,0 +1,104 @@
+<div class="dashboard-page">
+  <div class="dashboard-container">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My Dashboard</h1>
+        <p class="subtitle">
+          Manage your bookings and travel plans in one place.
+        </p>
+      </div>
+
+      <a routerLink="/" class="home-btn">Explore hotels</a>
+    </header>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <div>
+          <p>Total bookings</p>
+          <h2>{{ bookings.length }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon blue">✈</div>
+        <div>
+          <p>Upcoming trips</p>
+          <h2>{{ upcomingCount }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div>
+          <p>Completed</p>
+          <h2>{{ completedCount }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">↺</div>
+        <div>
+          <p>Cancelled</p>
+          <h2>{{ cancelledCount }}</h2>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Bookings -->
+    <section class="booking-section">
+
+      <div class="section-header">
+        <div>
+          <h2>My bookings</h2>
+          <p>View and manage your hotel reservations.</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-tabs">
+        <button
+          type="button"
+          [class.active]="activeTab === 'All'"
+          (click)="selectTab('All')">
+          All bookings
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeTab === 'Upcoming'"
+          (click)="selectTab('Upcoming')">
+          Upcoming
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeTab === 'Completed'"
+          (click)="selectTab('Completed')">
+          Completed
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeTab === 'Cancelled'"
+          (click)="selectTab('Cancelled')">
+          Cancelled
+        </button>
+      </div>
+
+      <!-- Booking List -->
+      <app-booking-list
+        [bookings]="filteredBookings"
+        (cancelBooking)="cancelBooking($event)">
+      </app-booking-list>
+
+    </section>
+
+  </div>
+</div>

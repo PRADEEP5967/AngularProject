@@ -1,0 +1,192 @@
+:host {
+  display: block;
+}
+
+.booking-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border: 1px solid #e9edf3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+  }
+}
+
+.hotel-image {
+  position: relative;
+  min-height: 230px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  background: white;
+
+  &.upcoming {
+    color: #147b51;
+    background: #e3f8ed;
+  }
+
+  &.completed {
+    color: #2863ad;
+    background: #e8f2ff;
+  }
+
+  &.cancelled {
+    color: #c04b4b;
+    background: #ffeded;
+  }
+}
+
+.booking-content {
+  padding: 22px;
+}
+
+.booking-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+
+  h3 {
+    font-size: 19px;
+    margin: 0 0 7px;
+  }
+}
+
+.location {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.booking-id {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .detail-label {
+    color: #718096;
+    font-size: 12px;
+  }
+
+  strong {
+    font-size: 14px;
+    color: #253247;
+  }
+}
+
+.booking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #edf0f5;
+  padding-top: 18px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    color: #718096;
+    font-size: 12px;
+  }
+
+  strong {
+    font-size: 20px;
+    color: #173b70;
+  }
+}
+
+.cancel-btn {
+  border: 1px solid #f0bcbc;
+  background: white;
+  color: #d34d4d;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #fff1f1;
+  }
+}
+
+@media (max-width: 700px) {
+  .booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-image {
+    min-height: 190px;
+
+    img {
+      min-height: 190px;
+      max-height: 220px;
+    }
+  }
+
+  .booking-content {
+    padding: 16px;
+  }
+
+  .booking-top {
+    flex-direction: column;
+  }
+
+  .booking-id {
+    align-self: flex-start;
+  }
+
+  .details-grid {
+    gap: 15px;
+  }
+
+  .booking-footer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .booking-footer {
+    flex-direction: column;
+  }
+
+  .cancel-btn {
+    width: 100%;
+  }
+}

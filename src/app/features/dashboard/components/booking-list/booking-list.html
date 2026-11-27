@@ -1,0 +1,22 @@
+<div class="booking-list">
+
+  @if (bookings.length > 0) {
+
+    @for (booking of bookings; track booking.id) {
+      <app-booking-card
+        [booking]="booking"
+        (cancelBooking)="onCancel($event)">
+      </app-booking-card>
+    }
+
+  } @else {
+
+    <div class="empty-state">
+      <div class="empty-icon">▤</div>
+      <h3>No bookings found</h3>
+      <p>There are no bookings in this category yet.</p>
+    </div>
+
+  }
+
+</div>

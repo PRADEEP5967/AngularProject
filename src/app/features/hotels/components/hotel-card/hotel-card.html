@@ -1,0 +1,47 @@
+
+<article class="hotel-card">
+
+  <div class="hotel-image">
+    <img [src]="hotel.image" [alt]="hotel.name" />
+
+    <span class="hotel-stars">
+      {{ hotel.stars }} ★
+    </span>
+  </div>
+
+  <div class="hotel-content">
+
+    <div class="hotel-rating">
+      <span>★ {{ hotel.rating }}</span>
+      <small>Guest Rating</small>
+    </div>
+
+    <h3>{{ hotel.name }}</h3>
+
+    <p class="location">⌖ {{ hotel.location }}</p>
+
+    <p class="description">{{ hotel.description }}</p>
+
+    <div class="amenities">
+      @for (amenity of hotel.amenities; track amenity) {
+        <span>{{ amenity }}</span>
+      }
+    </div>
+
+    <div class="card-bottom">
+      <div class="price">
+        <strong>₹{{ hotel.price | number }}</strong>
+        <span>/ night</span>
+      </div>
+
+      <a [routerLink]="['/hotels', hotel.id]" class="details-btn">
+        View Details →
+      </a>
+    </div>
+
+  </div>
+
+</article>
+<a [routerLink]="['/hotels', hotel.id]">
+  View Details
+</a>

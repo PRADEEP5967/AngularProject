@@ -1,0 +1,47 @@
+<section class="search-wrapper" id="hotel-search">
+    <form class="search-card" (ngSubmit)="onSearch()">
+
+        <div class="search-field destination">
+            <label>DESTINATION</label>
+            <input type="text" name="destination" [(ngModel)]="destination" placeholder="Where do you want to go?"
+                required />
+        </div>
+
+        <div class="search-field">
+            <label>CHECK-IN</label>
+            <input type="date" name="checkIn" [(ngModel)]="checkIn" [min]="today" required />
+        </div>
+
+        <div class="search-field">
+            <label>CHECK-OUT</label>
+            <input type="date" name="checkOut" [(ngModel)]="checkOut" [min]="checkIn || today" required />
+        </div>
+
+        <div class="search-field">
+            <label>GUESTS</label>
+            <select name="guests" [(ngModel)]="guests">
+                <option [ngValue]="1">1 Guest</option>
+                <option [ngValue]="2">2 Guests</option>
+                <option [ngValue]="3">3 Guests</option>
+                <option [ngValue]="4">4 Guests</option>
+                <option [ngValue]="5">5 Guests</option>
+                <option [ngValue]="6">6 Guests</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label>ROOMS</label>
+            <select name="rooms" [(ngModel)]="rooms">
+                <option [ngValue]="1">1 Room</option>
+                <option [ngValue]="2">2 Rooms</option>
+                <option [ngValue]="3">3 Rooms</option>
+                <option [ngValue]="4">4 Rooms</option>
+            </select>
+        </div>
+
+        <button type="submit" class="search-btn">
+            Search Hotels →
+        </button>
+
+    </form>
+</section>

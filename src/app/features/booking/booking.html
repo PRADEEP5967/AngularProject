@@ -1,0 +1,146 @@
+<div class="booking-page">
+
+  <div class="page-heading">
+    <h1>Complete Your Booking</h1>
+    <p>You're just one step away from your stay!</p>
+  </div>
+
+  @if (booking; as currentBooking) {
+    <div class="booking-layout">
+
+      <!-- Guest Information -->
+      <section class="guest-section">
+        <h2>Guest Information</h2>
+        <p>Please enter the details of the primary guest.</p>
+
+        <form #bookingForm="ngForm" (ngSubmit)="confirmBooking()">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              id="fullName"
+              type="text"
+              name="fullName"
+              [(ngModel)]="guest.fullName"
+              required
+              minlength="3"
+              #fullName="ngModel"
+              placeholder="Enter your full name">
+
+            @if (fullName.invalid && fullName.touched) {
+              <small class="error">
+                Please enter at least 3 characters.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="guest.email"
+              required
+              email
+              #email="ngModel"
+              placeholder="example@email.com">
+
+            @if (email.invalid && email.touched) {
+              <small class="error">
+                Please enter a valid email address.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              [(ngModel)]="guest.phone"
+              required
+              pattern="[0-9]{10}"
+              #phone="ngModel"
+              placeholder="10-digit mobile number">
+
+            @if (phone.invalid && phone.touched) {
+              <small class="error">
+                Enter a valid 10-digit phone number.
+              </small>
+            }
+          </div>
+
+          <div class="guest-note">
+            Your booking details will be displayed on the confirmation page.
+          </div>
+
+          <button
+            type="submit"
+            class="confirm-button"
+            [disabled]="bookingForm.invalid">
+            Confirm Booking
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Booking Summary -->
+      <aside class="summary-section">
+        <h2>Booking Summary</h2>
+
+        <div class="hotel-summary">
+          <span class="hotel-label">HOTEL</span>
+          <h3>{{ currentBooking.hotelName }}</h3>
+          <p>📍 {{ currentBooking.hotelLocation }}</p>
+        </div>
+
+        <div class="summary-item">
+          <span>Room</span>
+          <strong>{{ currentBooking.roomName }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Check-in</span>
+          <strong>{{ currentBooking.checkIn | date:'mediumDate' }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Check-out</span>
+          <strong>{{ currentBooking.checkOut | date:'mediumDate' }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Guests</span>
+          <strong>{{ currentBooking.guests }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Rooms</span>
+          <strong>{{ currentBooking.rooms }}</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Duration</span>
+          <strong>{{ currentBooking.totalNights }} Nights</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Price per night</span>
+          <strong>₹{{ currentBooking.pricePerNight | number }}</strong>
+        </div>
+
+        <div class="total-row">
+          <span>Total Amount</span>
+          <strong>₹{{ currentBooking.totalPrice | number }}</strong>
+        </div>
+
+        <p class="demo-note">
+          Demo only. No payment will be collected.
+        </p>
+      </aside>
+
+    </div>
+  }
+</div>

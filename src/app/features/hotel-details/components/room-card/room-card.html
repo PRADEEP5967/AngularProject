@@ -1,0 +1,27 @@
+<div class="room-card">
+  <img [src]="room.image" [alt]="room.name" class="room-image">
+
+  <div class="room-content">
+    <h3>{{ room.name }}</h3>
+    <p>{{ room.description }}</p>
+
+    <div class="room-info">
+      <span>🛏️ {{ room.bedType }}</span>
+      <span>👥 {{ room.capacity }} Guests</span>
+    </div>
+
+    <div class="room-features">
+      @for (feature of room.features; track feature) {
+        <span>{{ feature }}</span>
+      }
+    </div>
+
+    <div class="room-bottom">
+      <div>
+        <strong>₹{{ room.price | number }}</strong>
+        <small> / night</small>
+      </div>
+      <button type="button" (click)="selectRoom.emit(room)">Select Room</button>
+    </div>
+  </div>
+</div>

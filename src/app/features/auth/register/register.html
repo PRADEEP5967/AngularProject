@@ -1,0 +1,107 @@
+<div class="register-page">
+
+  <div class="register-card">
+
+    <a routerLink="/" class="brand">HavenStay</a>
+
+    <h1>Create Your Account</h1>
+    <p class="subtitle">Join HavenStay and discover your next stay.</p>
+
+    @if (errorMessage) {
+      <div class="message error">{{ errorMessage }}</div>
+    }
+
+    @if (successMessage) {
+      <div class="message success">{{ successMessage }}</div>
+    }
+
+    <form #registerForm="ngForm" (ngSubmit)="register()">
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          [(ngModel)]="fullName"
+          required
+          minlength="3"
+          #nameField="ngModel"
+          placeholder="Enter your full name">
+
+        @if (nameField.invalid && nameField.touched) {
+          <small>Please enter at least 3 characters.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          #emailField="ngModel"
+          placeholder="Enter your email">
+
+        @if (emailField.invalid && emailField.touched) {
+          <small>Enter a valid email address.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            required
+            minlength="6"
+            #passwordField="ngModel"
+            placeholder="Create a password">
+
+          <button
+            type="button"
+            (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+
+        @if (passwordField.invalid && passwordField.touched) {
+          <small>Password must contain at least 6 characters.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          placeholder="Confirm your password">
+      </div>
+
+      <button
+        type="submit"
+        class="register-button"
+        [disabled]="registerForm.invalid">
+        Create Account
+      </button>
+
+    </form>
+
+    <p class="bottom-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+
+</div>

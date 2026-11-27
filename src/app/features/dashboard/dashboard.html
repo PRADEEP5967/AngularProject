@@ -1,0 +1,38 @@
+<section class="dashboard">
+  <div class="dashboard-actions">
+  <a routerLink="/profile" class="profile-btn">
+    <span>👤</span>
+    My Profile
+  </a>
+
+  <a routerLink="/" class="home-btn">
+    Explore hotels
+  </a>
+</div>
+  <div class="welcome">
+    <h1>Welcome back, {{ user?.fullName || 'Guest' }}!</h1>
+    <p>Manage your profile and hotel reservations.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <h3>Total Bookings</h3>
+      <h2>{{ bookings.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Upcoming</h3>
+      <h2>{{ upcomingCount }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Completed</h3>
+      <h2>{{ completedCount }}</h2>
+    </div>
+  </div>
+
+  <div class="dashboard-links">
+    <a routerLink="/dashboard/bookings">View My Bookings →</a>
+    <a routerLink="/dashboard/profile">Manage Profile →</a>
+  </div>
+</section>

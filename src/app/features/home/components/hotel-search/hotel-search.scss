@@ -1,0 +1,80 @@
+.search-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: -45px auto 0;
+    padding: 0 24px;
+}
+
+.search-card {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.8fr 0.8fr auto;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.search-field label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #9a794b;
+    letter-spacing: 1px;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: #142d4e;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-btn {
+    background: #142d4e;
+    color: #ffffff;
+    border: none;
+    padding: 16px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    background: #c69b5b;
+}
+
+@media (max-width: 1000px) {
+    .search-card {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .search-wrapper {
+        margin-top: -30px;
+    }
+
+    .search-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+}

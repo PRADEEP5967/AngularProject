@@ -1,0 +1,79 @@
+<div class="booking-card">
+
+  <!-- Hotel image -->
+  <div class="hotel-image">
+    <img
+      [src]="booking.image"
+      [alt]="booking.hotelName"
+      loading="lazy">
+
+    <span
+      class="status"
+      [class.upcoming]="booking.status === 'Upcoming'"
+      [class.completed]="booking.status === 'Completed'"
+      [class.cancelled]="booking.status === 'Cancelled'">
+      {{ booking.status }}
+    </span>
+  </div>
+
+  <!-- Booking information -->
+  <div class="booking-content">
+
+    <div class="booking-top">
+      <div>
+        <h3>{{ booking.hotelName }}</h3>
+        <p class="location">📍 {{ booking.location }}</p>
+      </div>
+
+      <span class="booking-id">
+        {{ booking.id }}
+      </span>
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail">
+        <span class="detail-label">Check-in</span>
+        <strong>{{ booking.checkIn | date:'dd MMM yyyy' }}</strong>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Check-out</span>
+        <strong>{{ booking.checkOut | date:'dd MMM yyyy' }}</strong>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Room type</span>
+        <strong>{{ booking.roomType }}</strong>
+      </div>
+
+      <div class="detail">
+        <span class="detail-label">Guests</span>
+        <strong>{{ booking.guests }} Guests</strong>
+      </div>
+
+    </div>
+
+    <div class="booking-footer">
+
+      <div class="price">
+        <span>Total amount</span>
+        <strong>
+          {{ booking.price | currency:'INR':'symbol':'1.0-0' }}
+        </strong>
+      </div>
+
+      @if (booking.status === 'Upcoming') {
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="onCancel()">
+          Cancel booking
+        </button>
+      }
+
+    </div>
+
+  </div>
+
+</div>

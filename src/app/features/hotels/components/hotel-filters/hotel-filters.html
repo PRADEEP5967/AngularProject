@@ -1,0 +1,67 @@
+
+<aside class="filter-panel">
+
+  <div class="filter-heading">
+    <h3>Filters</h3>
+    <button type="button" (click)="resetFilters()">Reset</button>
+  </div>
+
+  <div class="filter-group">
+    <h4>Maximum Price</h4>
+
+    <input
+      type="range"
+      min="1000"
+      max="15000"
+      step="500"
+      [(ngModel)]="maxPrice"
+      (ngModelChange)="applyFilters()"
+    />
+
+    <div class="price-label">
+      <span>₹1,000</span>
+      <strong>₹{{ maxPrice | number }}</strong>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h4>Guest Rating</h4>
+
+    <label>
+      <input type="radio" name="rating"
+        [value]="0" [(ngModel)]="minRating"
+        (ngModelChange)="applyFilters()" />
+      All Ratings
+    </label>
+
+    <label>
+      <input type="radio" name="rating"
+        [value]="4" [(ngModel)]="minRating"
+        (ngModelChange)="applyFilters()" />
+      4+ Excellent
+    </label>
+
+    <label>
+      <input type="radio" name="rating"
+        [value]="4.5" [(ngModel)]="minRating"
+        (ngModelChange)="applyFilters()" />
+      4.5+ Outstanding
+    </label>
+  </div>
+
+  <div class="filter-group">
+    <h4>Amenities</h4>
+
+    @for (amenity of amenitiesList; track amenity) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="selectedAmenities.includes(amenity)"
+          (change)="updateAmenity(amenity, $any($event.target).checked)"
+        />
+        {{ amenity }}
+      </label>
+    }
+  </div>
+
+</aside>

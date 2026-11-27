@@ -1,0 +1,25 @@
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 55px 20px;
+  color: #64748b;
+
+  h3 {
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}

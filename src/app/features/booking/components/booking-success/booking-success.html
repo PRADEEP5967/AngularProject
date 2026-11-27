@@ -1,0 +1,77 @@
+<div class="success-page">
+
+  @if (booking; as currentBooking) {
+    <div class="success-card">
+
+      <div class="success-icon">
+        ✓
+      </div>
+
+      <h1>Booking Successful!</h1>
+
+      <p class="success-message">
+        Thank you, {{ currentBooking.guestName }}.
+        Your demo booking has been confirmed.
+      </p>
+
+      <div class="booking-reference">
+        <span>BOOKING REFERENCE</span>
+        <strong>{{ currentBooking.bookingId }}</strong>
+      </div>
+
+      <div class="confirmation-details">
+        <h2>Booking Details</h2>
+
+        <div class="detail-row">
+          <span>Hotel</span>
+          <strong>{{ currentBooking.hotelName }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Location</span>
+          <strong>{{ currentBooking.hotelLocation }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Room</span>
+          <strong>{{ currentBooking.roomName }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Check-in</span>
+          <strong>{{ currentBooking.checkIn | date:'mediumDate' }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Check-out</span>
+          <strong>{{ currentBooking.checkOut | date:'mediumDate' }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Guests</span>
+          <strong>{{ currentBooking.guests }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Email</span>
+          <strong>{{ currentBooking.guestEmail }}</strong>
+        </div>
+
+        <div class="detail-row total">
+          <span>Total Amount</span>
+          <strong>₹{{ currentBooking.totalPrice | number }}</strong>
+        </div>
+      </div>
+
+      <p class="demo-message">
+        This is a frontend demonstration. No actual hotel reservation or payment
+        has been made.
+      </p>
+
+      <button type="button" (click)="finishBooking()">
+        Back to Home
+      </button>
+
+    </div>
+  }
+</div>

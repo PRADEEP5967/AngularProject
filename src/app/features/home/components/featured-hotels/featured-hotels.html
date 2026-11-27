@@ -1,0 +1,45 @@
+<section class="featured-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="subtitle">HANDPICKED FOR YOU</span>
+            <h2>Featured Hotels</h2>
+            <p>Discover our most loved destinations and stays.</p>
+        </div>
+
+        <a href="/hotels" class="view-all">View All Hotels →</a>
+    </div>
+
+    <div class="hotel-grid">
+
+        @for (hotel of hotels; track hotel.name) {
+        <article class="hotel-card">
+
+            <div class="hotel-image">
+                <img [src]="hotel.image" [alt]="hotel.name" />
+                <span class="hotel-tag">{{ hotel.tag }}</span>
+                <button class="favorite" type="button" [attr.aria-label]="'Save ' + hotel.name">♡</button>
+            </div>
+
+            <div class="hotel-info">
+                <div class="rating">★ {{ hotel.rating }}</div>
+
+                <h3>{{ hotel.name }}</h3>
+
+                <p class="location">⌖ {{ hotel.location }}</p>
+
+                <div class="hotel-price">
+                    <div>
+                        <strong>₹{{ hotel.price | number }}</strong>
+                        <span>/ night</span>
+                    </div>
+
+                    <a href="/hotels" class="details-btn">View Details</a>
+                </div>
+            </div>
+
+        </article>
+        }
+
+    </div>
+</section>
